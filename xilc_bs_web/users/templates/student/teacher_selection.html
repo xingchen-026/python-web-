@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>指导教师 - 学生</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/student/teacher_selection.css' %}">
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/student/teacher_selection.js' %}"></script>
+
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ student.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_index' %}#teacher-selection" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">指导教师</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_index' %}#thesis-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">毕设管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_profile' %}" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="content">
+            <div class="container">
+                <!-- 错误和成功消息 -->
+                <div id="error-message" class="error-message"></div>
+                <div id="success-message" class="success-message"></div>
+                
+                <!-- 页面标题 -->
+                <h2>选择指导教师和课</h2>
+                <p>请从下方选择您的指导教师和课</p>
+                
+                <!-- 教师卡片列表 -->
+                <div class="teacher-cards">
+                    {% for teacher_topic in teacher_topics %}
+                        <div class="teacher-card">
+                            <!-- 教师名称 -->
+                            <div class="teacher-name">{{ teacher_topic.teacher.user_name }}</div>
+                            
+                            <!-- 课题列表 -->
+                            <div class="topics-list">
+                                {% for topic in teacher_topic.topics %}
+                                    <div class="topic-item" data-topic-id="{{ topic.tesk_id }}">
+                                        <div class="topic-name">{{ topic.tesk_name }}</div>
+                                        <div class="topic-info">
+                                            <span>最大学生数: {{ topic.max_students }}</span>
+                                            <span>已选学生数: {{ topic.current_students }}</span>
+                                            <span>剩余学生数: {{ topic.remaining_students }}</span>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="teacher-card">
+                            <div class="teacher-name">暂无教师和课</div>
+                            <p style="text-align: center; color: #999; margin-top: 20px;">请联系管理员添加教师和课</p>
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- 选择表单 -->
+                <form id="selection-form" method="post" action="{% url 'teacher_selection' %}" style="margin-top: 30px;">
+                    {% csrf_token %}
+                    <input type="hidden" id="topic_id" name="topic_id" value="">
+                    <button type="button" id="select-btn" class="select-btn" disabled>
+                        确认选择
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+/* 教师个人资料新样式 */
+
+/* 个人资料容器样式 */
+.profile-container {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* 个人资料项目样式 - 单列布局 */
+.profile-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    height: auto;
+    min-height: 40px;
+}
+
+.profile-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* 个人资料标签样式 */
+.profile-label {
+    font-weight: 600;
+    color: #495057;
+    width: 100px;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* 静态展示模式下的数值样式 */
+.profile-view .profile-value {
+    color: #333;
+    font-size: 14px;
+    flex: 1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* 编辑模式下的输入框样式 */
+.profile-edit .profile-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.profile-edit .profile-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.profile-edit select.profile-input {
+    cursor: pointer;
+}
+
+/* 编辑模式下的禁用项样式 */
+.profile-edit .profile-value {
+    color: #6c757d;
+    font-size: 14px;
+    padding: 4px 8px;
+    flex: 1;
+}
+
+/* 操作按钮样式 */
+.profile-actions {
+    margin-top: 24px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+/* 编辑按钮样式 */
+#edit-btn {
+    min-width: 100px;
+}
+
+/* 编辑状态下的按钮组样式 */
+#edit-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+#save-btn, #cancel-btn {
+    min-width: 100px;
+}
+
+/* 错误提示样式 */
+.error-messages {
+    margin-top: 16px;
+    padding: 12px;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    color: #721c24;
+    font-size: 14px;
+    display: none;
+    text-align: center;
+}
+
+.error-messages.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 移除输入框获取焦点时的父元素动态效果 */
+.profile-item:focus-within {
+    background-color: inherit;
+    padding-left: 0;
+    border-radius: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 16px;
+        margin: 0 16px;
+    }
+    
+    .profile-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 16px 0;
+    }
+    
+    .profile-label {
+        width: auto;
+    }
+    
+    .profile-edit .profile-input {
+        max-width: 100%;
+    }
+    
+    .profile-actions, #edit-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    #edit-btn, #save-btn, #cancel-btn {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+/* 过渡动画 */
+.profile-view,
+.profile-edit {
+    transition: all 0.3s ease;
+}
+
+.profile-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.profile-view.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+    display: none;
+}
+
+.profile-edit {
+    opacity: 0;
+    transform: translateY(10px);
+    display: none;
+}
+
+.profile-edit.visible {
+    opacity: 1;
+    transform: translateY(0);
+    display: block;
+}

@@ -1,0 +1,237 @@
+/* 论文列表样式 */
+
+/* 筛选区域样式 */
+.filter-section {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filter-section h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #303133;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-item label {
+    font-weight: 500;
+    color: #495057;
+    font-size: 14px;
+}
+
+.filter-select,
+.filter-input {
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.filter-select:focus,
+.filter-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.filter-select {
+    min-width: 150px;
+    cursor: pointer;
+}
+
+.filter-input {
+    min-width: 200px;
+}
+
+/* 论文列表区域样式 */
+.thesis-list-section {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+}
+
+.thesis-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.thesis-table th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.thesis-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e9ecef;
+    color: #333;
+}
+
+.thesis-item {
+    transition: all 0.3s ease;
+}
+
+.thesis-item:hover {
+    background-color: #f8f9fa;
+}
+
+.thesis-title {
+    font-weight: 500;
+    color: #333;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.status-draft {
+    color: #6c757d;
+    background-color: #e9ecef;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-submitted {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-reviewed {
+    color: #856404;
+    background-color: #fff3cd;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-rejected {
+    color: #721c24;
+    background-color: #f8d7da;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-approved {
+    color: #155724;
+    background-color: #d4edda;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-sm {
+    padding: 4px 12px;
+    font-size: 13px;
+    min-width: auto;
+}
+
+.no-data {
+    text-align: center;
+    color: #6c757d;
+    padding: 32px;
+    font-style: italic;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .filter-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filter-item {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+    
+    .filter-select,
+    .filter-input {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .thesis-list-section {
+        padding: 16px;
+    }
+    
+    .thesis-table {
+        font-size: 13px;
+    }
+    
+    .thesis-table th,
+    .thesis-table td {
+        padding: 8px 12px;
+    }
+    
+    .thesis-title {
+        max-width: 150px;
+    }
+    
+    .actions {
+        flex-direction: column;
+    }
+    
+    .btn-sm {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-section {
+        padding: 16px;
+        margin: 0 16px;
+    }
+    
+    .thesis-list-section {
+        margin: 0 16px;
+    }
+    
+    .thesis-table th,
+    .thesis-table td {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+    
+    .thesis-title {
+        max-width: 100px;
+    }
+}

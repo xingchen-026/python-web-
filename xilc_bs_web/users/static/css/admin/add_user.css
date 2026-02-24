@@ -1,0 +1,259 @@
+/* 添加用户页面和结果页面的自定义样式 */
+
+/* 共同样式 */
+.add-user-container,
+.result-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.add-user-container h2,
+.result-container h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.form-section {
+    margin-bottom: 24px;
+}
+
+.form-section h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #606266;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-item {
+    flex: 1;
+    min-width: 0;
+}
+
+.form-item label {
+    display: block;
+    margin-bottom: 8px;
+    color: #606266;
+    font-size: 14px;
+}
+
+.form-item input,
+.form-item select,
+.form-item button {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-item input:focus,
+.form-item select:focus {
+    outline: none;
+    border-color: #409eff;
+}
+
+.form-item input[type="radio"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: #409eff;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #66b1ff;
+}
+
+.btn-secondary {
+    background-color: #909399;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background-color: #a6a9ad;
+}
+
+.error-message {
+    color: #f56c6c;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* 添加用户页面特定样式 */
+.file-upload {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.file-upload input[type="file"] {
+    position: absolute;
+    font-size: 100px;
+    right: 0;
+    top: 0;
+    opacity: 0;
+}
+
+/* 添加用户结果页面特定样式 */
+.result-stats {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.stat-item {
+    flex: 1;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-item.success {
+    background-color: #f0f9eb;
+    color: #67c23a;
+}
+
+.stat-item.error {
+    background-color: #fef0f0;
+    color: #f56c6c;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 14px;
+}
+
+.error-list {
+    background-color: #fef0f0;
+    border: 1px solid #fbc4ab;
+    border-radius: 4px;
+    padding: 16px;
+}
+
+.error-item {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background-color: #fff2f0;
+    border-left: 4px solid #f56c6c;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    color: #f56c6c;
+}
+
+.error-item:last-child {
+    margin-bottom: 0;
+}
+
+.success-message {
+    background-color: #f0f9eb;
+    border: 1px solid #b3e19d;
+    border-radius: 4px;
+    padding: 16px;
+    color: #67c23a;
+    font-size: 14px;
+}
+
+/* 功能卡片样式 */
+.function-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.function-card {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.function-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.function-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #303133;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.function-card p {
+    margin-bottom: 20px;
+    color: #606266;
+    font-size: 14px;
+}
+
+.function-card .btn {
+    min-width: 150px;
+}
+
+/* 辅助样式 */
+.required {
+    color: #f56c6c;
+}
+
+#excel-form {
+    display: none;
+}
+
+#file-name {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.btn-cancel {
+    margin-left: 10px;
+}

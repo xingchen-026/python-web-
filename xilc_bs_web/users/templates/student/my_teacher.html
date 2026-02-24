@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的指导教师 - 学生</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/student/student_profile.css' %}">
+    <script src="{% static 'js/common.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ student.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区域 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_index' %}#teacher-selection" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">指导教师</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_index' %}#thesis-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">毕设管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_profile' %}" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区域 -->
+        <div class="content">
+            <div class="container">
+                <div class="add-user-container">
+                    <h2>我的指导教师</h2>
+                    
+                    {% if has_teacher %}
+                        <!-- 教师信息展示区域 -->
+                        <div class="profile-container">
+                            <!-- 教师信息静态展示 -->
+                            <div id="profile-view" class="profile-view">
+                                <div class="profile-item">
+                                    <span class="profile-label">姓名：</span>
+                                    <span class="profile-value" data-field="user_name">{{ teacher.user_name }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">职称：</span>
+                                    <span class="profile-value" data-field="title">{{ teacher.title|default:"" }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">手机号：</span>
+                                    <span class="profile-value" data-field="phone">{{ teacher.phone|default:"" }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">邮箱：</span>
+                                    <span class="profile-value" data-field="email">{{ teacher.email|default:"" }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">申请状态：</span>
+                                    {% if is_approved %}
+                                        <span class="profile-value status-approved" data-field="status">已同意</span>
+                                    {% else %}
+                                        <span class="profile-value status-pending" data-field="status">待确认</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <!-- 未选择课题提示 -->
+                        <div class="profile-container">
+                            <div class="profile-view">
+                                <div style="text-align: center; padding: 40px; color: #999;">
+                                    <p>您尚未选择指导教师和课程</p>
+                                    <p>请先前往"指导教师"页面选择您的指导教师</p>
+                                    <a href="{% url 'teacher_selection' %}" class="btn btn-primary" style="margin-top: 20px;">去选择教师</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

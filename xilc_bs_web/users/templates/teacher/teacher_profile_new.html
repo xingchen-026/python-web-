@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人资料 - 教师</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/teacher/teacher_profile_new.css' %}">
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/teacher/teacher_profile_new.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#topic-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">课题管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#thesis-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">论文管理</span>
+                    </a>
+                </li>
+                {% if user.is_superuser or user.is_staff %}
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#user-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">用户管理</span>
+                    </a>
+                </li>
+                {% endif %}
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_profile_new' %}" class="sidebar-menu-link active">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="content">
+            <div class="container">
+                <div class="add-user-container">
+                    <h2>个人资料</h2>
+                    
+                    <!-- 个人资料展示与编辑区 -->
+                        <div class="profile-container">
+                            <!-- 个人资料静态展示 -->
+                            <div id="profile-view" class="profile-view">
+                                <div class="profile-item">
+                                    <span class="profile-label">教师ID: </span>
+                                    <span class="profile-value" data-field="teach_id">{{ teacher.teach_id }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">姓名：</span>
+                                    <span class="profile-value" data-field="user_name">{{ teacher.user_name }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">邮箱：</span>
+                                    <span class="profile-value" data-field="email">{{ teacher.email|default:"" }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">手机号：</span>
+                                    <span class="profile-value" data-field="phone">{{ teacher.phone|default:"" }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">专业：</span>
+                                    <span class="profile-value" data-field="major">{{ teacher.major|default:"" }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">职称：</span>
+                                    <span class="profile-value" data-field="title">{{ teacher.title|default:"" }}</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 个人资料编辑表单 -->
+                            <div id="profile-edit" class="profile-edit">
+                                <form id="profile-form" method="post" action="{% url 'teacher_profile_new' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="teach_id" value="{{ teacher.teach_id }}">
+                                    
+                                    <div class="profile-item">
+                                        <span class="profile-label">教师ID: </span>
+                                        <span class="profile-value">{{ teacher.teach_id }}</span>
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">姓名：</span>
+                                        <input type="text" name="user_name" class="profile-input" value="{{ teacher.user_name }}" required>
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">邮箱：</span>
+                                        <input type="email" name="email" class="profile-input" value="{{ teacher.email|default:"" }}">
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">手机号：</span>
+                                        <input type="tel" name="phone" class="profile-input" value="{{ teacher.phone|default:"" }}" maxlength="11">
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">专业：</span>
+                                        <input type="text" name="major" class="profile-input" value="{{ teacher.major|default:"" }}">
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">职称：</span>
+                                        <select name="title" class="profile-input">
+                                            <option value="" {% if not teacher.title %}selected{% endif %}>请选择职称</option>
+                                            <option value="助教" {% if teacher.title == "助教" %}selected{% endif %}>助教</option>
+                                            <option value="讲师" {% if teacher.title == "讲师" %}selected{% endif %}>讲师</option>
+                                            <option value="副教" {% if teacher.title == "副教" %}selected{% endif %}>副教</option>
+                                            <option value="教授" {% if teacher.title == "教授" %}selected{% endif %}>教授</option>
+                                        </select>
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <!-- 操作按钮区域 -->
+                            <div class="profile-actions">
+                                <button id="edit-btn" class="btn btn-primary">修改</button>
+                                <div id="edit-actions">
+                                    <button id="save-btn" class="btn btn-primary">保存</button>
+                                    <button id="cancel-btn" class="btn btn-secondary">取消</button>
+                                </div>
+                            </div>
+                        
+                        <!-- 错误提示区域 -->
+                        <div id="error-messages" class="error-messages"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

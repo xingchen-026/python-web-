@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师首页</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/teacher/thesis_list.css' %}">
+
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/teacher/teacher_dashboard.js' %}"></script>
+    <script src="{% static 'js/teacher/thesis_list.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="#topic-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">课题管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="#thesis-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">论文管理</span>
+                    </a>
+                </li>
+                {% if user.is_superuser or user.is_staff %}
+                <li class="sidebar-menu-item">
+                    <a href="#user-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">用户管理</span>
+                    </a>
+                </li>
+                {% endif %}
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_profile_new' %}" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="content">
+            <div class="container">
+                <!-- 欢迎卡片 -->
+                <div class="welcome-card active">
+                    <h2>欢迎回来，老师！</h2>
+                    <p>您可以通过左侧侧边栏访问系统的所有功能。</p>
+                </div>
+                
+                <!-- 课题管理卡片 -->
+                <div id="topic-management-content" class="content-section">
+                    <h2>课题管理</h2>
+                    <div class="function-cards">
+                        <div class="function-card">
+                            <h3>我的课题</h3>
+                            <p>查看和管理您创建的课题</p>
+                            <a href="{% url 'my_topics' %}" class="btn btn-primary">进入管理</a>
+                        </div>
+                        <div class="function-card">
+                            <h3>创建课题</h3>
+                            <p>创建新的课题供学生选择</p>
+                            <a href="{% url 'add_topic' %}" class="btn btn-primary">创建课题</a>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- 论文管理列表 -->
+                <div id="thesis-management-content" class="content-section">
+                    <!-- 筛选区?-->
+                    <div class="filter-section">
+                        <h2>论文列表</h2>
+                        <form id="filter-form" method="post" action="{% url 'thesis_list' %}">
+                            {% csrf_token %}
+                            <div class="filter-row">
+                                <div class="filter-item">
+                                    <label for="status">状态筛选：</label>
+                                    <select name="status" id="status" class="filter-select">
+                                        <option value="">全部</option>
+                                        <option value="submitted" {% if status == 'submitted' %}selected{% endif %}>待审核</option>
+                                        <option value="approved" {% if status == 'approved' %}selected{% endif %}>已通过</option>
+                                        <option value="rejected" {% if status == 'rejected' %}selected{% endif %}>已驳回</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label for="student_name">学生姓名：</label>
+                                    <input type="text" name="student_name" id="student_name" class="filter-input" placeholder="请输入学生姓名" value="{{ student_name }}">
+                                </div>
+                                <div class="filter-item">
+                                    <button type="submit" class="btn btn-primary">筛选</button>
+                                    <button type="reset" class="btn btn-secondary" id="reset-filter">重置</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- 论文列表区域 -->
+                    <div class="thesis-list-section">
+                        <table class="thesis-table">
+                            <thead>
+                                <tr>
+                                    <th>论文标题</th>
+                                    <th>学生姓名</th>
+                                    <th>课题名称</th>
+                                    <th>提交时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if theses %}
+                                    {% for thesis in theses %}
+                                        <tr class="thesis-item" data-thesis-id="{{ thesis.thesis_id }}">
+                                            <td class="thesis-title">{{ thesis.title }}</td>
+                                            <td class="student-name">{{ thesis.tesk_stu.student.user_name }}</td>
+                                            <td class="topic-name">{{ thesis.tesk_stu.tesk.tesk_name }}</td>
+                                            <td class="submit-time">{{ thesis.submit_time|date:"Y-m-d H:i:s" }}</td>
+                                            <td class="status">
+                                                {% if thesis.status == 'draft' %}草稿{% endif %}
+                                            {% if thesis.status == 'submitted' %}提交{% endif %}
+                                            {% if thesis.status == 'reviewed' %}审核中{% endif %}
+                                            {% if thesis.status == 'rejected' %}驳回{% endif %}
+                                            {% if thesis.status == 'approved' %}通过{% endif %}
+                                            </td>
+                                            <td class="actions">
+                                                <a href="{% url 'thesis_detail' thesis.thesis_id %}" class="btn btn-primary btn-sm">查看详情</a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="6" class="no-data">暂无论文数据</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 用户管理卡片 -->
+                {% if user.is_superuser or user.is_staff %}
+                <div id="user-management-content" class="content-section">
+                    <div class="add-user-container">
+                        <h2>用户管理</h2>
+                        
+                        <div class="function-cards">
+                            <div class="function-card">
+                                <h3>添加用户</h3>
+                                <p>添加新的教师或学生用户。</p>
+                                <a href="{% url 'add_user' %}" class="btn btn-primary">进入添加用户页面</a>
+                            </div>
+                            
+                            <div class="function-card">
+                                <h3>用户列表</h3>
+                                <p>查看所有用户信息，包括教师和学生。</p>
+                                <a href="{% url 'user_list' %}" class="btn btn-primary">进入用户列表页面</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- 个人资料卡片 -->
+                <div id="profile-content" class="content-section">
+                    <h2>个人资料</h2>
+                    <div class="function-cards">
+                        <div class="function-card">
+                            <h3>查看/编辑个人资料</h3>
+                            <p>查看和修改您的个人基本信息。</p>
+                            <a href="{% url 'teacher_profile_new' %}" class="btn btn-primary">进入管理</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

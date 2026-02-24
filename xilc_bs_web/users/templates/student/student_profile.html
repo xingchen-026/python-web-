@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人资料 - 学生</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/student/student_profile.css' %}">
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/student/student_profile.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_index' %}#teacher-selection" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">指导教师</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_index' %}#thesis-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">毕设管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_profile' %}" class="sidebar-menu-link active">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="content">
+            <div class="container">
+                <div class="add-user-container">
+                    <h2>个人资料</h2>
+                    
+                    <!-- 个人资料展示与编辑区 -->
+                        <div class="profile-container">
+                            <!-- 个人资料静态展示 -->
+                            <div id="profile-view" class="profile-view">
+                                <div class="profile-item">
+                                    <span class="profile-label">学生ID: </span>
+                                    <span class="profile-value" data-field="stud_id">{{ student.stud_id }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">姓名：</span>
+                                    <span class="profile-value" data-field="user_name">{{ student.user_name }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">邮箱：</span>
+                                    <span class="profile-value" data-field="email">{{ student.email|default:"" }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">手机号：</span>
+                                    <span class="profile-value" data-field="phone">{{ student.phone|default:"" }}</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">专业：</span>
+                                    <span class="profile-value" data-field="major">{{ student.major|default:"" }}</span>
+                                </div>
+
+                            </div>
+                            
+                            <!-- 个人资料编辑表单 -->
+                            <div id="profile-edit" class="profile-edit">
+                                <form id="profile-form" method="post" action="{% url 'student_profile' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="stud_id" value="{{ student.stud_id }}">
+                                    
+                                    <div class="profile-item">
+                                        <span class="profile-label">学生ID: </span>
+                                        <span class="profile-value">{{ student.stud_id }}</span>
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">姓名：</span>
+                                        <input type="text" name="user_name" class="profile-input" value="{{ student.user_name }}" required>
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">邮箱：</span>
+                                        <input type="email" name="email" class="profile-input" value="{{ student.email|default:"" }}">
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">手机号：</span>
+                                        <input type="tel" name="phone" class="profile-input" value="{{ student.phone|default:"" }}" maxlength="11">
+                                    </div>
+                                    <div class="profile-item">
+                                        <span class="profile-label">专业：</span>
+                                        <input type="text" name="major" class="profile-input" value="{{ student.major|default:"" }}">
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <!-- 操作按钮区域 -->
+                            <div class="profile-actions">
+                                <button id="edit-btn" class="btn btn-primary">修改</button>
+                                <div id="edit-actions">
+                                    <button id="save-btn" class="btn btn-primary">保存</button>
+                                    <button id="cancel-btn" class="btn btn-secondary">取消</button>
+                                </div>
+                            </div>
+                        
+                        <!-- 错误提示区域 -->
+                        <div id="error-messages" class="error-messages"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

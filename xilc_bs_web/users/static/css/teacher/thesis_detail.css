@@ -1,0 +1,651 @@
+/* 论文详情样式 */
+
+/* 详情页面容器 */
+.thesis-detail-section {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.thesis-detail-section > *:not(.back-btn-container) {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.back-btn-container {
+    align-self: flex-start;
+    margin-bottom: 24px;
+}
+
+/* 论文基本信息 */
+.thesis-info {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.thesis-info h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #303133;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.info-row {
+    margin-bottom: 0;
+    flex-wrap: nowrap;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    height: auto;
+    min-height: 40px;
+    gap: 0;
+    min-width: auto;
+    width: 100%;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 14px;
+    width: 100px;
+    flex-shrink: 0;
+    min-width: auto;
+}
+
+.info-value {
+    color: #333;
+    font-size: 14px;
+    flex: 1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* 状态样式 */
+.status-draft {
+    color: #6c757d;
+    background-color: #e9ecef;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-submitted {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-reviewed {
+    color: #856404;
+    background-color: #fff3cd;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-rejected {
+    color: #721c24;
+    background-color: #f8d7da;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-approved {
+    color: #155724;
+    background-color: #d4edda;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* 文件信息区域 */
+.file-info,
+.grad-design-info {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.file-info h3,
+.grad-design-info h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #303133;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    height: auto;
+    min-height: 40px;
+    gap: 0;
+    width: 100%;
+}
+
+.file-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.file-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 14px;
+    width: 100px;
+    flex-shrink: 0;
+    min-width: auto;
+}
+
+.file-value {
+    color: #333;
+    font-size: 14px;
+    flex: 1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.file-actions {
+    margin-top: 16px;
+}
+
+.no-file {
+    color: #6c757d;
+    font-size: 14px;
+    font-style: italic;
+    margin: 0;
+}
+
+/* 状态管理卡片样式 */
+.status-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.status-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-section {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.card-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.card-section h4 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #303133;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* 当前状态样式 */
+.current-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.status-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 14px;
+    min-width: 60px;
+}
+
+.status-value {
+    font-weight: 600;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 16px;
+}
+
+/* 状态操作区域 */
+.status-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 快捷操作按钮 */
+.quick-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.quick-action-btn {
+    min-width: 120px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid #007bff;
+    cursor: pointer;
+    background: white;
+    color: #007bff;
+    box-shadow: 0 1px 3px rgba(0, 123, 255, 0.1);
+}
+
+/* 针对驳回按钮的特殊样式 */
+.quick-action-btn[data-status="rejected"] {
+    border-color: #dc3545;
+    color: #dc3545;
+    box-shadow: 0 1px 3px rgba(220, 53, 69, 0.1);
+}
+
+.quick-action-btn[data-status="rejected"]:hover {
+    background-color: #fff5f5;
+    color: #dc3545;
+    border-color: #c82333;
+    box-shadow: 0 2px 6px rgba(220, 53, 69, 0.2);
+}
+
+.quick-action-btn:hover {
+    background-color: #e3f2fd;
+    color: #007bff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.2);
+    border-color: #0056b3;
+}
+
+.quick-action-btn.active {
+    background-color: white !important;
+    color: #007bff !important;
+    border: 1px solid #007bff;
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.2);
+    transform: translateY(-1px);
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+/* 针对驳回按钮的激活状态 */
+.quick-action-btn.active[data-status="rejected"] {
+    background-color: white !important;
+    color: #dc3545 !important;
+    border-color: #dc3545;
+    box-shadow: 0 2px 6px rgba(220, 53, 69, 0.2);
+}
+
+/* 覆盖原有按钮样式 */
+.btn-success, .btn-danger, .btn-warning {
+    background: white;
+    color: #007bff;
+    /* 确保所有按钮都有细边框 */
+    border: 1px solid #007bff;
+    border-radius: 8px;
+    /* 添加轻微阴影增强立体感 */
+    box-shadow: 0 1px 3px rgba(0, 123, 255, 0.1);
+}
+
+.btn-danger {
+    color: #dc3545;
+    border-color: #dc3545;
+    box-shadow: 0 1px 3px rgba(220, 53, 69, 0.1);
+}
+
+.btn-success:hover, .btn-danger:hover, .btn-warning:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.2);
+    /* 悬停时边框颜色加深 */
+    border-color: #0056b3;
+}
+
+.btn-danger:hover {
+    background-color: #fff5f5;
+    border-color: #c82333;
+    box-shadow: 0 2px 6px rgba(220, 53, 69, 0.2);
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.btn-info:hover {
+    background-color: #138496;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+/* 隐藏的状态输入框样式 */
+input[name="status"] {
+    display: none;
+}
+
+/* 提交按钮区域 */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding-top: 16px;
+    border-top: 1px dashed #e9ecef;
+}
+
+/* 按钮样式 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    white-space: nowrap;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+    border-color: #007bff;
+    min-width: 120px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #0056b3;
+    border-color: #004085;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 按钮加载状态 */
+.btn-loading {
+    display: none;
+    font-size: 13px;
+    color: #fff;
+}
+
+.btn.loading {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.btn.loading .btn-text {
+    display: none;
+}
+
+.btn.loading .btn-loading {
+    display: inline;
+}
+
+/* 消息提示样式 */
+.status-message {
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid transparent;
+}
+
+.status-message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-left-color: #28a745;
+}
+
+.status-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-left-color: #dc3545;
+}
+
+.status-message.info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+    border-left-color: #17a2b8;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .thesis-detail-section {
+        padding: 16px;
+        margin: 0 16px;
+    }
+    
+    .thesis-info {
+        padding: 16px;
+    }
+    
+    .thesis-info h2 {
+        font-size: 20px;
+        margin-bottom: 16px;
+    }
+    
+    .info-row {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .info-item {
+        width: 100%;
+        min-width: auto;
+        margin-bottom: 8px;
+    }
+    
+    .file-info,
+    .grad-design-info,
+    .status-update {
+        padding: 16px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 8px;
+    }
+    
+    .form-item {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        min-width: auto;
+    }
+    
+    .form-control {
+        width: 100%;
+        min-width: auto;
+        max-width: 100%;
+    }
+    
+    .form-label {
+        margin-bottom: 4px;
+    }
+    
+    .form-actions {
+        margin-left: 0;
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .status-message {
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-btn-container {
+        margin-bottom: 16px;
+    }
+    
+    .thesis-info h2 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+    
+    .info-label,
+    .file-label,
+    .form-item label {
+        font-size: 13px;
+    }
+    
+    .info-value,
+    .file-value {
+        font-size: 13px;
+    }
+    
+    .file-info h3,
+    .grad-design-info h3,
+    .status-update h3 {
+        font-size: 16px;
+        margin-bottom: 16px;
+    }
+    
+    .file-actions {
+        margin-top: 12px;
+    }
+}
+
+/* 按钮样式覆盖 */
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* 文件下载按钮 */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+}
+
+/* 状态更新按钮 */
+.form-actions .btn-primary {
+    min-width: 120px;
+}
+
+/* 打印样式 */
+@media print {
+    .sidebar,
+    .header,
+    .back-btn-container,
+    .status-update {
+        display: none;
+    }
+    
+    .thesis-detail-section {
+        box-shadow: none;
+        padding: 0;
+    }
+    
+    .content {
+        margin-left: 0;
+        padding: 0;
+    }
+    
+    .main-container {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,461 @@
+/* 仪表盘页面样式 */
+body {
+    background: #f5f7fa;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 顶部导航栏 */
+.header {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.header h1 {
+    color: #333;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info span {
+    color: #555;
+    font-weight: 500;
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+/* 主容器 */
+.main-container {
+    display: flex;
+    flex: 1;
+    margin-top: 70px; /* 与header高度保持一致 */
+}
+
+/* 左侧侧边栏 */
+.sidebar {
+    width: 250px;
+    background: white;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    padding: 20px 0;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 90;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu-item {
+    margin-bottom: 5px;
+}
+
+.sidebar-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 25px;
+    color: #555;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-menu-link:hover {
+    background-color: #f0f4ff;
+    color: #667eea;
+    border-left-color: #667eea;
+}
+
+.sidebar-menu-link.active {
+    background-color: #f0f4ff;
+    color: #667eea;
+    border-left-color: #667eea;
+}
+
+.sidebar-menu-icon {
+    font-size: 20px;
+}
+
+.sidebar-menu-text {
+    font-size: 14px;
+}
+
+/* 主内容区域 */
+.content {
+    flex: 1;
+    margin-left: 250px; /* 与sidebar宽度保持一致 */
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0;
+}
+
+.welcome-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.welcome-card h2 {
+    color: #333;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.welcome-card p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* 内容区域显示/隐藏控制 */
+.content-section {
+    display: none;
+    margin-bottom: 30px;
+}
+
+.welcome-card {
+    display: none;
+}
+
+.content-section.active,
+.welcome-card.active {
+    display: block;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* 为功能卡片添加最小高度，确保空白占位区域也能保持相同尺寸 */
+.dashboard-card, .placeholder-card {
+    min-height: 220px;
+}
+
+/* 空白占位卡片样式 */
+.placeholder-card {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-card, .placeholder-card {
+        min-height: auto;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-card h3 {
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #667eea;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+/* 通用容器样式 */
+.add-user-container,
+.result-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.add-user-container h2,
+.result-container h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* 功能卡片样式 */
+.function-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.function-card {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.function-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.function-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #303133;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.function-card p {
+    margin-bottom: 20px;
+    color: #606266;
+    font-size: 14px;
+}
+
+.function-card .btn {
+    min-width: 150px;
+}
+
+/* 个人资料样式 */
+.profile-info {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 24px;
+    text-align: center;
+}
+
+.profile-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.profile-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e9ecef;
+    width: 100%;
+    min-height: 40px;
+}
+
+.profile-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.profile-label {
+    font-weight: 600;
+    color: #495057;
+    width: 120px;
+    font-size: 14px;
+    text-align: right;
+    margin-right: 16px;
+}
+
+.profile-value {
+    color: #333;
+    font-size: 14px;
+    flex: 1;
+    text-align: left;
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+    }
+    
+    .content {
+        margin-left: 220px;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    
+    .function-cards {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 15px 20px;
+    }
+    
+    .header h1 {
+        font-size: 20px;
+    }
+    
+    .user-info {
+        gap: 15px;
+    }
+    
+    .sidebar {
+        width: 60px;
+    }
+    
+    .content {
+        margin-left: 60px;
+        padding: 20px;
+    }
+    
+    .sidebar-menu-text {
+        display: none;
+    }
+    
+    .sidebar-menu-link {
+        justify-content: center;
+        padding: 15px 0;
+    }
+    
+    .welcome-card {
+        padding: 30px 20px;
+    }
+    
+    .welcome-card h2 {
+        font-size: 24px;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 10px 15px;
+    }
+    
+    .header h1 {
+        font-size: 18px;
+    }
+    
+    .user-info span {
+        display: none;
+    }
+    
+    .content {
+        padding: 15px;
+    }
+    
+    .welcome-card {
+        padding: 20px 15px;
+    }
+    
+    .welcome-card h2 {
+        font-size: 20px;
+    }
+    
+    .welcome-card p {
+        font-size: 14px;
+    }
+}

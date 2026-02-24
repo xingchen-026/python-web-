@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户列表 - 管理系统</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/admin/user_list.css' %}">
+    <meta name="csrf-token" content="{% csrf_token %}">
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/admin/user_list.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区域 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'admin_index' %}#user-management" class="sidebar-menu-link active">
+                        <span class="sidebar-menu-text">用户管理</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+        
+        <!-- 主内容区域 -->
+        <div class="content">
+            <div class="container">
+                <div class="add-user-container">
+                    <h2>用户列表</h2>
+                    
+                    <!-- 查询表单 -->
+                    <form id="user-search-form">
+                        <div class="form-section">
+                            <h3>查询条件</h3>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label for="user_type">用户类型</label>
+                                    <select id="user_type" name="user_type">
+                                        <option value="teacher">教师</option>
+                                        <option value="student">学生</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label for="major">专业</label>
+                                    <select id="major" name="major">
+                                        <option value="">全部专业</option>
+                                    </select>
+                                </div>
+                            </div>
+                        <!-- 毕业状态筛选下拉框 -->
+                        <div class="form-row">
+                            <div class="form-item" id="graduation-filter" style="display: none;">
+                                <label for="graduation_status">是否毕业</label>
+                                <select id="graduation_status" name="graduation_status">
+                                    <option value="all">全部</option>
+                                    <option value="graduated">已毕业</option>
+                                    <option value="not_graduated">未毕业</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-item">
+                                <button type="submit" class="btn btn-primary" id="search-btn">查询</button>
+                            </div>
+                        </div>
+                        </div>
+                    </form>
+                    
+                    <!-- 加载状态提示 -->
+                    <div id="loading">
+                        <p>正在查询，请稍等...</p>
+                    </div>
+                    
+                    <!-- 结果列表 -->
+                    <div id="result-container">
+                        <h3>查询结果</h3>
+                        <div id="result-list" class="result-list">
+                            <!-- 查询结果将通过AJAX动态插入到这里 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+</body>
+</html>

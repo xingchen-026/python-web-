@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加用户 - 教师</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin/add_user.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/admin/add_user.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>管理系统 - 教师首页</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#topic-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">课题管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#thesis-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">论文管理</span>
+                    </a>
+                </li>
+                {% if user.is_superuser or user.is_staff %}
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#user-management" class="sidebar-menu-link active">
+                        <span class="sidebar-menu-text">用户管理</span>
+                    </a>
+                </li>
+                {% endif %}
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_profile_new' %}" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区域 -->
+        <div class="content">
+            <div class="container">
+                <div class="add-user-container">
+                    <h2>添加用户</h2>
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- 角色选择 -->
+                        <div class="form-section">
+                            <h3>1. 选择角色</h3>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="role-teacher" name="role" value="teacher" checked>
+                                    <label for="role-teacher">教师</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="role-student" name="role" value="student">
+                                    <label for="role-student">学生</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 数据录入方式选择 -->
+                        <div class="form-section">
+                            <h3>2. 选择数据录入方式</h3>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="method-manual" name="data_entry_method" value="manual" checked>
+                                    <label for="method-manual">手动输入单一用户数据</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="method-excel" name="data_entry_method" value="excel">
+                                    <label for="method-excel">上传Excel表格批量导入数据</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 手动输入表单 -->
+                        <div id="manual-form" class="form-section">
+                            <h3>3. 手动输入用户数据</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label for="user_name">用户名 <span class="required">*</span></label>
+                                    <input type="text" id="user_name" name="user_name" placeholder="请输入用户名" required>
+                                </div>
+                                <div class="form-item">
+                                    <label id="id-label" for="id-field">教师ID <span class="required">*</span></label>
+                                    <input type="text" id="id-field" name="teach_id" placeholder="请输入教师ID" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label for="email">邮箱</label>
+                                    <input type="email" id="email" name="email" placeholder="请输入邮箱">
+                                </div>
+                                <div class="form-item">
+                                    <label for="phone">手机号</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="请输入手机号">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label for="major">专业</label>
+                                    <input type="text" id="major" name="major" placeholder="请输入专业">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row" id="title-field">
+                                <div class="form-item">
+                                    <label for="title">职称</label>
+                                    <input type="text" id="title" name="title" placeholder="请输入职称">
+                                </div>
+                                <div class="form-item">
+                                    <label for="is_staff">是否为管理员</label>
+                                    <div class="radio-group">
+                                        <div class="radio-item">
+                                            <input type="radio" id="is_staff_false" name="is_staff" value="false" checked>
+                                            <label for="is_staff_false">否</label>
+                                        </div>
+                                        <div class="radio-item">
+                                            <input type="radio" id="is_staff_true" name="is_staff" value="true">
+                                            <label for="is_staff_true">是</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Excel批量导入表单 -->
+                        <div id="excel-form" class="form-section">
+                            <h3>3. Excel批量导入</h3>
+                            <p>请上传.xlsx格式的Excel文件，文件大小不超过10MB。</p>
+                            <p id="excel-header-instruction">教师Excel表头格式应为：ID, 用户名, 邮箱, 手机号, 专业, 职称, 是否为管理员</p>
+                            <div class="form-item">
+                                <div class="file-upload">
+                                    <button type="button" class="btn btn-secondary">选择Excel文件</button>
+                                    <input type="file" name="excel_file" accept=".xlsx" id="excel-file">
+                                </div>
+                                <div id="file-name"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 提交按钮 -->
+                        <div class="form-section">
+                            <button type="submit" class="btn btn-primary">提交</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 结果弹窗 -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="resultTitle">操作结果</h3>
+            </div>
+            <div class="modal-body">
+                <p id="resultMessage"></p>
+                <!-- 结果统计 -->
+                <div id="resultStats" style="display: none; margin-top: 16px;">
+                    <div class="stat-row" style="display: flex; gap: 16px;">
+                        <div class="stat-item success" style="flex: 1; padding: 12px; background-color: #f0f9eb; border-radius: 4px; text-align: center; color: #67c23a;">
+                            <div class="stat-number" id="successCount" style="font-size: 24px; font-weight: 600; margin-bottom: 8px;">0</div>
+                            <div class="stat-label" style="font-size: 14px;">成功</div>
+                        </div>
+                        <div class="stat-item error" style="flex: 1; padding: 12px; background-color: #fef0f0; border-radius: 4px; text-align: center; color: #f56c6c;">
+                            <div class="stat-number" id="errorCount" style="font-size: 24px; font-weight: 600; margin-bottom: 8px;">0</div>
+                            <div class="stat-label" style="font-size: 14px;">失败</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 错误信息列表 -->
+                <div id="errorList" style="display: none; margin-top: 16px;">
+                    <h4 style="margin-top: 0; margin-bottom: 8px; color: #f56c6c; font-size: 14px; font-weight: 500;">错误信息：</h4>
+                    <ul id="errorMessages" style="margin: 0; padding-left: 20px;"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="resultCloseBtn" class="btn">确定</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

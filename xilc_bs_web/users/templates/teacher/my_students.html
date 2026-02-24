@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 添加CSRF令牌meta标签 -->
+    {% csrf_token %}
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>我的学生 - 教师</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/teacher/my_students.css' %}">
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/teacher/teacher_dashboard.js' %}"></script>
+    <script src="{% static 'js/teacher/my_students.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#topic-management" class="sidebar-menu-link active">
+                        <span class="sidebar-menu-text">课题管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#thesis-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">论文管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#profile" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区?-->
+        <div class="content">
+            <div class="container">
+                <div class="add-user-container">
+                    <h2>我的学生</h2>
+                    
+                    <!-- 学生列表 -->
+                    <div class="form-section">
+                        {% if students %}
+                            <div class="students-grid">
+                                {% for student in students %}
+                                    <div class="student-card">
+                                        <div class="student-info">
+                                            <h3>课题：{{ student.tesk_name }}</h3>
+                                            <p class="student-name">姓名：{{ student.student.user_name }}</p>
+                                            <p class="student-phone">电话：{{ student.student.phone }}</p>
+                                        </div>
+                                        {% if student.is_approved %}
+                                            <div class="approval-status" style="background-color: #e8f5e8; color: #4caf50; padding: 8px 15px; border-radius: 6px; text-align: center; font-weight: 600; margin-top: 15px;">已同意</div>
+                                        {% else %}
+                                            <div class="student-actions">
+                                                <button class="btn btn-primary agree-btn" data-student-id="{{ student.student.stud_id }}" data-topic-id="{{ student.tesk.tesk_id }}">同意</button>
+                                                <button class="btn btn-secondary reject-btn" data-student-id="{{ student.student.stud_id }}" data-topic-id="{{ student.tesk.tesk_id }}">拒绝</button>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <!-- 空状?-->
+                            <div class="empty-state">
+                                <p>暂无学生数据</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 结果弹窗 -->
+    <div id="resultModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="resultTitle">操作结果</h3>
+                <span class="close" id="resultCloseBtn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="resultMessage">操作结果将显示在这里</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

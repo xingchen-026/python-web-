@@ -1,0 +1,157 @@
+/* 用户列表页面样式 */
+
+/* 结果列表样式 */
+.result-list {
+    margin-top: 20px;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: white;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.result-table th,
+.result-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.result-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+}
+
+.result-table tr:hover {
+    background-color: #f5f7fa;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.result-count {
+    text-align: right;
+    color: #6c757d;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* 加载状态样式 */
+#loading {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+/* 表单样式调整 */
+#user-search-form {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* 响应式设计：表格处理 */
+@media (max-width: 1024px) {
+    /* 调整表格容器，添加水平滚动 */
+    .result-list {
+        overflow-x: auto;
+        padding: 0;
+    }
+    
+    .result-table {
+        width: 100%;
+        min-width: 600px;
+        border-radius: 0;
+    }
+    
+    /* 调整表格单元格内边距 */
+    .result-table th,
+    .result-table td {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 进一步调整表格单元格内边距 */
+    .result-table th,
+    .result-table td {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+    
+    /* 调整查询表单的内边距 */
+    #user-search-form {
+        padding: 16px;
+    }
+    
+    /* 调整查询表单的行间距 */
+    .form-row {
+        margin-bottom: 12px;
+    }
+    
+    /* 调整按钮大小 */
+    .btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* 调整查询表单的内边距 */
+    #user-search-form {
+        padding: 12px;
+    }
+    
+    /* 调整表格单元格内边距 */
+    .result-table th,
+    .result-table td {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+    
+    /* 调整查询条件标题大小 */
+    .form-section h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+    
+    /* 调整用户列表标题大小 */
+    .add-user-container h2 {
+        font-size: 20px;
+        margin-bottom: 16px;
+    }
+}
+
+/* 确保结果容器在所有屏幕尺寸下都能正确显示 */
+#result-container {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* 确保结果列表在所有屏幕尺寸下都能正确显示 */
+.result-list {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+

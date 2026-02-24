@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>毕设提交 - 学生</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/student/upload_thesis.css' %}">
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/student/upload_thesis.js' %}"></script>
+
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ student.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_index' %}#teacher-selection" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">指导教师</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_index' %}#thesis-management" class="sidebar-menu-link active">
+                        <span class="sidebar-menu-text">毕设管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'student_profile' %}" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="content">
+            <div class="container">
+                <div class="welcome-card active">
+                    <h2>毕设提交</h2>
+                    <p>请上传您的毕设作品和论文</p>
+                </div>
+                
+                <form id="upload-form">
+                    <!-- 课题信息 -->
+                    <div class="upload-section">
+                        <h3>课题信息</h3>
+                        <div class="form-group" style="text-align: center;">
+                            <label style="display: block; margin-bottom: 10px;">课题名称</label>
+                            <div style="background-color: #f8f9fa; padding: 10px 15px; border-radius: 6px; display: inline-block; min-width: 300px;">{{ tesk_stu.tesk.tesk_name }}</div>
+                        </div>
+                        <div class="form-group" style="text-align: center;">
+                            <label style="display: block; margin-bottom: 10px;">毕设标题</label>
+                            <div style="background-color: #f8f9fa; padding: 10px 15px; border-radius: 6px; display: inline-block; min-width: 300px;">{{ thesis.title|default:tesk_stu.tesk.tesk_name }}</div>
+                            <input type="hidden" id="title" name="title" value="{{ thesis.title|default:tesk_stu.tesk.tesk_name }}">
+                        </div>
+                        <input type="hidden" id="tesk_stu_id" name="tesk_stu_id" value="{{ tesk_stu.tesk_stu_id }}">
+                    </div>
+                    
+                    <!-- 毕设作品提交 -->
+                    <div class="upload-section">
+                        <h3>毕设作品提交</h3>
+                        <p style="color: #666; margin-bottom: 20px; text-align: center;">
+                            支持上传各类设计文档、代码文件、成果展示材料及压缩文件（如Word、Excel、PPT、PDF、图片、视频、ZIP、RAR?Z等）
+                        </p>
+                        <div class="form-group" style="text-align: center;">
+                            <label for="grad_design_file" style="display: block; margin-bottom: 10px;">选择毕设作品文件</label>
+                            <div id="grad_design_container" style="padding: 20px; text-align: center; margin-bottom: 10px; border: 2px dashed #ddd; border-radius: 6px; background-color: #f9f9f9;">
+                                <div class="file-select-area" style="display: block;">
+                                    <label class="file-label" for="grad_design_file">选择文件</label>
+                                    <input type="file" id="grad_design_file" name="grad_design_file" style="display: none;">
+                                </div>
+                                <div class="file-selected-area" style="display: none; text-align: left;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                        <div class="file-icon" style="margin-right: 15px; font-size: 30px; color: #667eea;">
+                                            📁
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div class="file-name" style="font-weight: 600; color: #333; margin-bottom: 5px;"></div>
+                                            <div class="file-path" style="font-size: 12px; color: #666; word-break: break-all;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 论文提交 -->
+                    <div class="upload-section">
+                        <h3>论文提交</h3>
+                        <p style="color: #666; margin-bottom: 20px; text-align: center;">
+                            支持上传各类格式的论文文件（如Word、PDF、Latex等）
+                        </p>
+                        <div class="form-group" style="text-align: center;">
+                            <label for="thesis_file" style="display: block; margin-bottom: 10px;">选择论文文件</label>
+                            <div id="thesis_container" style="padding: 20px; text-align: center; margin-bottom: 10px; border: 2px dashed #ddd; border-radius: 6px; background-color: #f9f9f9;">
+                                <div class="file-select-area" style="display: block;">
+                                    <label class="file-label" for="thesis_file">选择文件</label>
+                                    <input type="file" id="thesis_file" name="thesis_file" style="display: none;">
+                                </div>
+                                <div class="file-selected-area" style="display: none; text-align: left;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                        <div class="file-icon" style="margin-right: 15px; font-size: 30px; color: #667eea;">
+                                            📄
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div class="file-name" style="font-weight: 600; color: #333; margin-bottom: 5px;"></div>
+                                            <div class="file-path" style="font-size: 12px; color: #666; word-break: break-all;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 上传按钮 -->
+                    <div style="text-align: center;">
+                        <button type="submit" class="upload-btn" id="upload-btn">提交</button>
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 上传结果 -->
+                    <div id="upload-result" class="upload-result" style="display: none;"></div>
+                </form>
+                
+                <!-- 已上传文件列?-->
+                {% if thesis %}
+                <div class="upload-section">
+                    <h3>已上传文件</h3>
+                    <div class="uploaded-files">
+                        <h4 style="text-align: center; margin-bottom: 20px;">毕设作品</h4>
+                        {% if thesis.grad_design_path %}
+                        <div style="text-align: center;">
+                            <div style="background-color: #f8f9fa; padding: 15px; border-radius: 6px; display: inline-block; text-align: left; min-width: 300px;">
+                                <div class="file-name" style="font-weight: 600; color: #333; margin-bottom: 5px;">{{ thesis.grad_design_file_name }}</div>
+                                <div class="file-meta" style="font-size: 12px; color: #666;">
+                                    <span class="file-size">{{ thesis.grad_design_path|default:''|filesizeformat }}</span>
+                                    <span style="margin-left: 15px;">{{ thesis.submit_time|date:"Y-m-d H:i:s" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="no-files" style="text-align: center;">暂无已上传的毕设作品</div>
+                        {% endif %}
+                        
+                        <h4 style="text-align: center; margin: 30px 0 20px;">论文</h4>
+                        {% if thesis.file_path %}
+                        <div style="text-align: center;">
+                            <div style="background-color: #f8f9fa; padding: 15px; border-radius: 6px; display: inline-block; text-align: left; min-width: 300px;">
+                                <div class="file-name" style="font-weight: 600; color: #333; margin-bottom: 5px;">{{ thesis.file_name }}</div>
+                                <div class="file-meta" style="font-size: 12px; color: #666;">
+                                    <span class="file-size">{{ thesis.file_path|default:''|filesizeformat }}</span>
+                                    <span style="margin-left: 15px;">{{ thesis.submit_time|date:"Y-m-d H:i:s" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="no-files" style="text-align: center;">暂无已上传的论文</div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+
+</body>
+</html>

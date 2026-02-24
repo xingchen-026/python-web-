@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的课题 - 教师</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/teacher/teacher_dashboard.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/teacher/my_topics.css' %}">
+    <script src="{% static 'js/teacher/my_topics.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#topic-management" class="sidebar-menu-link active">
+                        <span class="sidebar-menu-text">课题管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#thesis-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">论文管理</span>
+                    </a>
+                </li>
+                {% if user.is_superuser or user.is_staff %}
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#user-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">用户管理</span>
+                    </a>
+                </li>
+                {% endif %}
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#profile" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区?-->
+        <div class="content">
+            <div class="container">
+                <div class="add-user-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2>我的课题</h2>
+                        <div class="topic-filter">
+                            <label for="is_finished_filter" style="margin-right: 8px;">筛选状态：</label>
+                            <select id="is_finished_filter" onchange="filterTopics()" style="padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px;">
+                                <option value="" {% if is_finished is None %}selected{% endif %}>全部</option>
+                                <option value="false" {% if is_finished == 'false' %}selected{% endif %}>未完待带</option>
+                                <option value="true" {% if is_finished == 'true' %}selected{% endif %}>已完成</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- 课题列表 -->
+                    <div class="form-section">
+                        {% if topics %}
+                            <table class="topic-list-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 60%;">课题名称</th>
+                                        <th style="width: 15%;">最大带课人数</th>
+                                        <th style="width: 15%;">已带人数</th>
+                                        <th style="width: 10%;">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for topic in topics %}
+                                        <tr class="topic-list-item" onclick="window.location.href='{% url 'topic_detail' topic.tesk_id %}'">
+                                            <td>{{ topic.tesk_name }}</td>
+                                            <td>{{ topic.max_students }}</td>
+                                            <td>{{ topic.current_students }}</td>
+                                            <td>
+                                                <button 
+                                                    type="button" 
+                                                    class="btn btn-secondary delete-topic-btn" 
+                                                    style="width: 60px; padding: 4px 8px; font-size: 12px;"
+                                                    data-topic-id="{{ topic.tesk_id }}"
+                                                    data-topic-name="{{ topic.tesk_name }}"
+                                                >
+                                                    删除
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <!-- 空列表状?-->
+                            <div class="empty-state">
+                                <p style="text-align: center; color: #999; font-size: 16px; margin: 40px 0;">您还没有创建任何课题</p>
+                                <div style="text-align: center;">
+                                    <a href="{% url 'add_topic' %}" class="btn btn-primary">添加课题</a>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 结果弹窗 -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="resultTitle">操作结果</h3>
+            </div>
+            <div class="modal-body">
+                <p id="resultMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="resultCloseBtn" class="btn">确定</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 删除确认对话?-->
+    <div id="deleteConfirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="deleteModalTitle">删除确认</h3>
+            </div>
+            <div class="modal-body">
+                <p id="deleteModalMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmDeleteBtn" class="btn btn-primary">确认删除</button>
+                <button id="cancelDeleteBtn" class="btn btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

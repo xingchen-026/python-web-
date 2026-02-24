@@ -1,0 +1,44 @@
+/* 学生首页样式 */
+.status-display {
+    margin: 15px 0;
+    text-align: center;
+}
+.status-label {
+    font-weight: 600;
+    color: #555;
+    margin-right: 5px;
+}
+.status-value {
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 15px;
+    display: inline-block;
+}
+.status-value.not-submitted {
+    color: #999;
+    background-color: #f5f5f5;
+}
+.status-value.submitted {
+    color: #667eea;
+    background-color: #e8f4f8;
+}
+.status-value.reviewing {
+    color: #f093fb;
+    background-color: #fce4ec;
+}
+.status-value.approved {
+    color: #4facfe;
+    background-color: #e0f7fa;
+}
+.status-value.rejected {
+    color: #ff6b6b;
+    background-color: #ffebee;
+}
+.status-value.revised {
+    color: #43e97b;
+    background-color: #e8f5e8;
+}
+.status-value.completed {
+    color: #fa709a;
+    background-color: #fff3e0;
+}

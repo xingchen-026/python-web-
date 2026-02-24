@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员首页 - 管理系统</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin/add_user.css' %}">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>管理系统 - 管理员首页</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区域 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="#user-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">用户管理</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="content">
+            <div class="container">
+                <!-- 欢迎卡片 -->
+                <div class="welcome-card active">
+                    <h2>欢迎回来，管理员</h2>
+                    <p>您可以通过左侧侧边栏访问系统的所有功能。</p>
+                </div>
+                
+                <!-- 用户管理卡片 -->
+                <div id="user-management-content" class="content-section">
+                    <div class="add-user-container">
+                        <h2>用户管理</h2>
+                        
+                        <div class="function-cards">
+                            <div class="function-card">
+                                <h3>添加用户</h3>
+                                <p>添加新的教师或学生用户</p>
+                                <a href="{% url 'add_user' %}" class="btn btn-primary">进入添加用户页面</a>
+                            </div>
+                            
+                            <div class="function-card">
+                <h3>修改用户</h3>
+                <p>修改现有用户信息</p>
+                <a href="{% url 'edit_user' %}" class="btn btn-primary">进入修改用户页面</a>
+            </div>
+                            
+                            <div class="function-card">
+                                <h3>删除用户</h3>
+                                <p>删除现有用户</p>
+                                <a href="{% url 'delete_user' %}" class="btn btn-primary">进入删除用户页面</a>
+                            </div>
+                            
+                            <div class="function-card">
+                                <h3>用户列表</h3>
+                                <p>查看所有用户信息</p>
+                                <a href="{% url 'user_list' %}" class="btn btn-primary">进入用户列表页面</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 日志管理卡片 -->
+                <div id="log-management-content" class="content-section">
+                    <div class="add-user-container">
+                        <h2>日志管理</h2>
+                        <p>日志管理功能正在开发中...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="{% static 'js/admin/admin_dashboard.js' %}"></script>
+    <script src="{% static 'js/common.js' %}"></script>
+</body>
+</html>

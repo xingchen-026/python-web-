@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>删除用户 - 管理系统</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/admin/delete_user.css' %}">
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/admin/delete_user.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'admin_index' %}#user-management" class="sidebar-menu-link active">
+                        <span class="sidebar-menu-text">用户管理</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+        
+        <!-- 主内容区域 -->
+        <div class="content">
+            <div class="container">
+                <div class="delete-user-container">
+                    <h2>删除用户</h2>
+                    
+                    <!-- 消息提示 -->
+                    <div id="message" class="message"></div>
+                    
+                    <!-- 单一用户删除 -->
+                    <div class="form-section">
+                        <h3>单一用户删除</h3>
+                        <p>通过用户ID精确查找并删除用户</p>
+                        
+                        <!-- 查找用户表单 -->
+                        <form id="find-user-form">
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label for="user_type">用户类型</label>
+                                    <select id="user_type" name="user_type" required>
+                                        <option value="teacher">教师</option>
+                                        <option value="student">学生</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label id="id-label" for="id_field">教师ID</label>
+                                    <input type="text" id="id_field" name="id_field" placeholder="请输入教师ID" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <button type="submit" class="btn btn-primary">查找用户</button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <!-- 加载状态 -->
+                        <div id="loading" class="loading">
+                            <p>正在查找用户，请稍等..</p>
+                        </div>
+                        
+                        <!-- 用户信息展示区域 -->
+                        <div id="user-info" class="user-info-display">
+                            <h4>用户信息</h4>
+                            <div id="user-details"></div>
+                            <div style="margin-top: 16px;">
+                                <button type="button" id="delete-single-btn" class="btn btn-danger">删除用户</button>
+                                <button type="button" id="close-info-btn" class="btn btn-secondary">关闭</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 批量用户删除 -->
+                    <div class="form-section">
+                        <h3>批量用户删除</h3>
+                        <p>按专业筛选用户列表，支持批量删除</p>
+                        
+                        <!-- 筛选表单 -->
+                        <form id="batch-delete-form">
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label for="batch-user-type">用户类型</label>
+                                    <select id="batch-user-type" name="user_type" required>
+                                        <option value="teacher">教师</option>
+                                        <option value="student">学生</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label for="batch-major">专业</label>
+                                    <select id="batch-major" name="major">
+                                        <option value="">全部专业</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label for="batch-is-graduated">是否毕业</label>
+                                    <select id="batch-is-graduated" name="is_graduated">
+                                        <option value="">全部</option>
+                                        <option value="false">未毕业</option>
+                                        <option value="true">已毕业</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <button type="submit" class="btn btn-primary">筛选用户</button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <!-- 批量操作区域 -->
+                        <div class="batch-actions">
+                            <div style="display: flex; align-items: center;">
+                                <input type="checkbox" id="select-all">
+                                <label for="select-all">全选</label>
+                            </div>
+                            <button type="button" id="delete-batch-btn" class="btn btn-danger" disabled>批量删除</button>
+                        </div>
+                        
+                        <!-- 用户列表 -->
+                        <div class="users-list">
+                            <table id="users-table" class="users-table">
+                                <thead>
+                                    <tr>
+                                        <th class="checkbox-item"><input type="checkbox" id="select-all-header"></th>
+                                        <th>ID</th>
+                                        <th>用户名</th>
+                                        <th>邮箱</th>
+                                        <th>手机</th>
+                                        <th>专业</th>
+                                        <th>是否毕业</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body">
+                                    <!-- 用户数据将通过JavaScript动态生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 删除确认弹窗 -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">您确定要删除选中的用户吗？此操作不可恢复</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cancel-delete-btn" class="btn btn-secondary">取消</button>
+                <button type="button" id="confirm-delete-btn" class="btn btn-danger">确认删除</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 隐藏字段，用于存储当前用户信?-->
+    <input type="hidden" id="current-user-type" value="">
+    <input type="hidden" id="current-user-id" value="">
+</body>
+</html>

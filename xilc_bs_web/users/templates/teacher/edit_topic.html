@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修改课题 - 教师</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin/add_user.css' %}">
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/teacher/edit_topic.js' %}"></script>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="header">
+        <h1>毕业设计管理系统</h1>
+        <div class="user-info">
+            <span>{{ user.user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn">登出</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#topic-management" class="sidebar-menu-link active">
+                        <span class="sidebar-menu-text">课题管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#thesis-management" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">论文管理</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{% url 'teacher_index' %}#profile" class="sidebar-menu-link">
+                        <span class="sidebar-menu-text">个人资料</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="content">
+            <div class="container">
+                <div class="add-user-container">
+                    <h2>修改课题信息</h2>
+                    
+                    <form id="edit-topic-form" method="post">
+                        {% csrf_token %}
+                        
+                        <!-- 课题信息表单 -->
+                        <div class="form-section">
+                            <!-- 课题名称 -->
+                            <div class="form-row">
+                                <div class="form-item" style="flex: 1; min-width: 0;">
+                                    <label for="topic_name">课题名称 <span class="required">*</span></label>
+                                    <input type="text" id="topic_name" name="topic_name" value="{{ topic.tesk_name }}" placeholder="请输入课题名称" required style="width: 100%;">
+                                </div>
+                            </div>
+                            
+                            <!-- 最大带课人 -->
+                            <div class="form-row" style="margin-top: 16px;">
+                                <div class="form-item" style="flex: 0 0 auto; min-width: 200px;">
+                                    <label for="max_students">最大带课人 <span class="required">*</span></label>
+                                    <input type="number" id="max_students" name="max_students" value="{{ topic.max_students }}" placeholder="请输入最大带课人" min="1" required style="width: 120px;">
+                                </div>
+                            </div>
+                            
+                            <!-- 课题状态 -->
+                            <div class="form-row" style="margin-top: 16px;">
+                                <div class="form-item" style="flex: 0 0 auto; min-width: 200px;">
+                                    <label for="is_finished">课题状态</label>
+                                    <div style="margin-top: 8px;">
+                                        <label style="margin-right: 20px;">
+                                            <input type="radio" name="is_finished" value="false" {% if not topic.is_finished %}checked{% endif %}> 未完成
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="is_finished" value="true" {% if topic.is_finished %}checked{% endif %}> 已完成
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 提交按钮 -->
+                        <div class="form-section" style="text-align: center; margin-top: 30px;">
+                            <button type="submit" class="btn btn-primary">保存修改</button>
+                            <a href="{% url 'topic_detail' topic.tesk_id %}" class="btn btn-secondary" style="margin-left: 10px;">取消</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 结果弹窗 -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="resultTitle">操作结果</h3>
+            </div>
+            <div class="modal-body">
+                <p id="resultMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="resultCloseBtn" class="btn">确定</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
